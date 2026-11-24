@@ -1,0 +1,58 @@
+==============================================
+   Simple Order Management System (Homework2)
+==============================================
+
+Current: (no order yet)
+1) Create order  2) Choose payment  3) Pay  4) Ship  5) Deliver  6) Cancel  7) Show status  8) Exit  9) Checkout (Facade)
+Choose an option: 1
+  1) Phone       $  600.00
+  2) Laptop      $ 1200.00
+  3) Headphones  $   80.00
+  4) Camera      $  450.00
+  Product number: 3
+  Quantity: 2
+  [LOG 21:40:56] createOrder(Headphones, 2) called
+  [LOG 21:40:56] createOrder -> order #1, total $160.00
+  Created: Order #1 | 2 x Headphones | $160.00 | payment: (none) | status: PENDING
+
+Current: Order #1 | 2 x Headphones | $160.00 | payment: (none) | status: PENDING
+1) Create order  2) Choose payment  3) Pay  4) Ship  5) Deliver  6) Cancel  7) Show status  8) Exit  9) Checkout (Facade)
+Choose an option: 2
+  1) Bank card (limit $1000)
+  2) Cash on delivery (+$5 fee)
+  3) PayPal
+  Payment method: 2
+  Payment method for order #1 set to: Cash on delivery
+
+Current: Order #1 | 2 x Headphones | $160.00 | payment: Cash on delivery | status: PENDING
+1) Create order  2) Choose payment  3) Pay  4) Ship  5) Deliver  6) Cancel  7) Show status  8) Exit  9) Checkout (Facade)
+Choose an option: 3
+  [COD] Cash on delivery confirmed: courier will collect $160.00 + $5.00 fee = $165.00.
+  [STATE] Order #1: PENDING -> PAID
+
+Current: Order #1 | 2 x Headphones | $160.00 | payment: Cash on delivery | status: PAID
+1) Create order  2) Choose payment  3) Pay  4) Ship  5) Deliver  6) Cancel  7) Show status  8) Exit  9) Checkout (Facade)
+Choose an option: 4
+  Order #1 handed to the courier.
+  [STATE] Order #1: PAID -> SHIPPED
+
+Current: Order #1 | 2 x Headphones | $160.00 | payment: Cash on delivery | status: SHIPPED
+1) Create order  2) Choose payment  3) Pay  4) Ship  5) Deliver  6) Cancel  7) Show status  8) Exit  9) Checkout (Facade)
+Choose an option: 5
+  Order #1 delivered to the customer.
+  [STATE] Order #1: SHIPPED -> DELIVERED
+
+Current: Order #1 | 2 x Headphones | $160.00 | payment: Cash on delivery | status: DELIVERED
+1) Create order  2) Choose payment  3) Pay  4) Ship  5) Deliver  6) Cancel  7) Show status  8) Exit  9) Checkout (Facade)
+Choose an option: 7
+  Order id (Enter = current): 
+  [LOG 21:40:56] findOrder(1) called
+  [CACHE] MISS for order #1.
+  [STORAGE] Loading order #1 from storage (slow lookup)...
+  [LOG 21:40:56] findOrder -> order #1
+  Order #1 | 2 x Headphones | $160.00 | payment: Cash on delivery | status: DELIVERED
+
+Current: Order #1 | 2 x Headphones | $160.00 | payment: Cash on delivery | status: DELIVERED
+1) Create order  2) Choose payment  3) Pay  4) Ship  5) Deliver  6) Cancel  7) Show status  8) Exit  9) Checkout (Facade)
+Choose an option: 8
+Goodbye!

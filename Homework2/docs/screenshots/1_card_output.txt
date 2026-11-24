@@ -1,0 +1,69 @@
+==============================================
+   Simple Order Management System (Homework2)
+==============================================
+
+Current: (no order yet)
+1) Create order  2) Choose payment  3) Pay  4) Ship  5) Deliver  6) Cancel  7) Show status  8) Exit  9) Checkout (Facade)
+Choose an option: 1
+  1) Phone       $  600.00
+  2) Laptop      $ 1200.00
+  3) Headphones  $   80.00
+  4) Camera      $  450.00
+  Product number: 1
+  Quantity: 1
+  [LOG 21:40:54] createOrder(Phone, 1) called
+  [LOG 21:40:54] createOrder -> order #1, total $600.00
+  Created: Order #1 | 1 x Phone | $600.00 | payment: (none) | status: PENDING
+
+Current: Order #1 | 1 x Phone | $600.00 | payment: (none) | status: PENDING
+1) Create order  2) Choose payment  3) Pay  4) Ship  5) Deliver  6) Cancel  7) Show status  8) Exit  9) Checkout (Facade)
+Choose an option: 2
+  1) Bank card (limit $1000)
+  2) Cash on delivery (+$5 fee)
+  3) PayPal
+  Payment method: 1
+  Payment method for order #1 set to: Bank card
+
+Current: Order #1 | 1 x Phone | $600.00 | payment: Bank card | status: PENDING
+1) Create order  2) Choose payment  3) Pay  4) Ship  5) Deliver  6) Cancel  7) Show status  8) Exit  9) Checkout (Facade)
+Choose an option: 9
+  ---- Checkout started for order #1 ----
+  [INVENTORY] Phone: requested 1, in stock 10 -> OK
+  [CARD] Charged $600.00 to card **** 1111 (no fee). Approved instantly.
+  [STATE] Order #1: PENDING -> PAID
+  [INVENTORY] Reserved 1 x Phone (left: 9)
+  [SHIPPING] Courier booked for order #1 (1 x Phone), tracking TRK-5001
+  Order #1 handed to the courier.
+  [STATE] Order #1: PAID -> SHIPPED
+  [NOTIFY] To customer of order #1: Your order is on its way! Tracking number: TRK-5001
+  ---- Checkout COMPLETED, order #1 is SHIPPED ----
+
+Current: Order #1 | 1 x Phone | $600.00 | payment: Bank card | status: SHIPPED
+1) Create order  2) Choose payment  3) Pay  4) Ship  5) Deliver  6) Cancel  7) Show status  8) Exit  9) Checkout (Facade)
+Choose an option: 5
+  Order #1 delivered to the customer.
+  [STATE] Order #1: SHIPPED -> DELIVERED
+
+Current: Order #1 | 1 x Phone | $600.00 | payment: Bank card | status: DELIVERED
+1) Create order  2) Choose payment  3) Pay  4) Ship  5) Deliver  6) Cancel  7) Show status  8) Exit  9) Checkout (Facade)
+Choose an option: 7
+  Order id (Enter = current): 
+  [LOG 21:40:54] findOrder(1) called
+  [CACHE] MISS for order #1.
+  [STORAGE] Loading order #1 from storage (slow lookup)...
+  [LOG 21:40:54] findOrder -> order #1
+  Order #1 | 1 x Phone | $600.00 | payment: Bank card | status: DELIVERED
+
+Current: Order #1 | 1 x Phone | $600.00 | payment: Bank card | status: DELIVERED
+1) Create order  2) Choose payment  3) Pay  4) Ship  5) Deliver  6) Cancel  7) Show status  8) Exit  9) Checkout (Facade)
+Choose an option: 7
+  Order id (Enter = current): 
+  [LOG 21:40:54] findOrder(1) called
+  [CACHE] HIT for order #1 - storage not touched.
+  [LOG 21:40:54] findOrder -> order #1
+  Order #1 | 1 x Phone | $600.00 | payment: Bank card | status: DELIVERED
+
+Current: Order #1 | 1 x Phone | $600.00 | payment: Bank card | status: DELIVERED
+1) Create order  2) Choose payment  3) Pay  4) Ship  5) Deliver  6) Cancel  7) Show status  8) Exit  9) Checkout (Facade)
+Choose an option: 8
+Goodbye!

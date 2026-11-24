@@ -1,0 +1,139 @@
+==============================================
+   Simple Order Management System (Homework2)
+==============================================
+
+Current: (no order yet)
+1) Create order  2) Choose payment  3) Pay  4) Ship  5) Deliver  6) Cancel  7) Show status  8) Exit  9) Checkout (Facade)
+Choose an option: 1
+  1) Phone       $  600.00
+  2) Laptop      $ 1200.00
+  3) Headphones  $   80.00
+  4) Camera      $  450.00
+  Product number: 1
+  Quantity: 1
+  [LOG 21:41:02] createOrder(Phone, 1) called
+  [LOG 21:41:02] createOrder -> order #1, total $600.00
+  Created: Order #1 | 1 x Phone | $600.00 | payment: (none) | status: PENDING
+
+Current: Order #1 | 1 x Phone | $600.00 | payment: (none) | status: PENDING
+1) Create order  2) Choose payment  3) Pay  4) Ship  5) Deliver  6) Cancel  7) Show status  8) Exit  9) Checkout (Facade)
+Choose an option: 4
+  [ERROR] Cannot ship order #1: order is PENDING. Transition refused.
+
+Current: Order #1 | 1 x Phone | $600.00 | payment: (none) | status: PENDING
+1) Create order  2) Choose payment  3) Pay  4) Ship  5) Deliver  6) Cancel  7) Show status  8) Exit  9) Checkout (Facade)
+Choose an option: 5
+  [ERROR] Cannot deliver order #1: order is PENDING. Transition refused.
+
+Current: Order #1 | 1 x Phone | $600.00 | payment: (none) | status: PENDING
+1) Create order  2) Choose payment  3) Pay  4) Ship  5) Deliver  6) Cancel  7) Show status  8) Exit  9) Checkout (Facade)
+Choose an option: 2
+  1) Bank card (limit $1000)
+  2) Cash on delivery (+$5 fee)
+  3) PayPal
+  Payment method: 1
+  Payment method for order #1 set to: Bank card
+
+Current: Order #1 | 1 x Phone | $600.00 | payment: Bank card | status: PENDING
+1) Create order  2) Choose payment  3) Pay  4) Ship  5) Deliver  6) Cancel  7) Show status  8) Exit  9) Checkout (Facade)
+Choose an option: 3
+  [CARD] Charged $600.00 to card **** 1111 (no fee). Approved instantly.
+  [STATE] Order #1: PENDING -> PAID
+
+Current: Order #1 | 1 x Phone | $600.00 | payment: Bank card | status: PAID
+1) Create order  2) Choose payment  3) Pay  4) Ship  5) Deliver  6) Cancel  7) Show status  8) Exit  9) Checkout (Facade)
+Choose an option: 3
+  [ERROR] Cannot pay order #1: order is PAID. Transition refused.
+
+Current: Order #1 | 1 x Phone | $600.00 | payment: Bank card | status: PAID
+1) Create order  2) Choose payment  3) Pay  4) Ship  5) Deliver  6) Cancel  7) Show status  8) Exit  9) Checkout (Facade)
+Choose an option: 4
+  Order #1 handed to the courier.
+  [STATE] Order #1: PAID -> SHIPPED
+
+Current: Order #1 | 1 x Phone | $600.00 | payment: Bank card | status: SHIPPED
+1) Create order  2) Choose payment  3) Pay  4) Ship  5) Deliver  6) Cancel  7) Show status  8) Exit  9) Checkout (Facade)
+Choose an option: 6
+  [ERROR] Cannot cancel order #1: order is SHIPPED. Transition refused.
+
+Current: Order #1 | 1 x Phone | $600.00 | payment: Bank card | status: SHIPPED
+1) Create order  2) Choose payment  3) Pay  4) Ship  5) Deliver  6) Cancel  7) Show status  8) Exit  9) Checkout (Facade)
+Choose an option: 5
+  Order #1 delivered to the customer.
+  [STATE] Order #1: SHIPPED -> DELIVERED
+
+Current: Order #1 | 1 x Phone | $600.00 | payment: Bank card | status: DELIVERED
+1) Create order  2) Choose payment  3) Pay  4) Ship  5) Deliver  6) Cancel  7) Show status  8) Exit  9) Checkout (Facade)
+Choose an option: 4
+  [ERROR] Cannot ship order #1: order is DELIVERED. Transition refused.
+
+Current: Order #1 | 1 x Phone | $600.00 | payment: Bank card | status: DELIVERED
+1) Create order  2) Choose payment  3) Pay  4) Ship  5) Deliver  6) Cancel  7) Show status  8) Exit  9) Checkout (Facade)
+Choose an option: 6
+  [ERROR] Cannot cancel order #1: order is DELIVERED. Transition refused.
+
+Current: Order #1 | 1 x Phone | $600.00 | payment: Bank card | status: DELIVERED
+1) Create order  2) Choose payment  3) Pay  4) Ship  5) Deliver  6) Cancel  7) Show status  8) Exit  9) Checkout (Facade)
+Choose an option: 1
+  1) Phone       $  600.00
+  2) Laptop      $ 1200.00
+  3) Headphones  $   80.00
+  4) Camera      $  450.00
+  Product number: 4
+  Quantity: 1
+  [LOG 21:41:02] createOrder(Camera, 1) called
+  [LOG 21:41:02] createOrder -> order #2, total $450.00
+  Created: Order #2 | 1 x Camera | $450.00 | payment: (none) | status: PENDING
+
+Current: Order #2 | 1 x Camera | $450.00 | payment: (none) | status: PENDING
+1) Create order  2) Choose payment  3) Pay  4) Ship  5) Deliver  6) Cancel  7) Show status  8) Exit  9) Checkout (Facade)
+Choose an option: 2
+  1) Bank card (limit $1000)
+  2) Cash on delivery (+$5 fee)
+  3) PayPal
+  Payment method: 2
+  Payment method for order #2 set to: Cash on delivery
+
+Current: Order #2 | 1 x Camera | $450.00 | payment: Cash on delivery | status: PENDING
+1) Create order  2) Choose payment  3) Pay  4) Ship  5) Deliver  6) Cancel  7) Show status  8) Exit  9) Checkout (Facade)
+Choose an option: 9
+  ---- Checkout started for order #2 ----
+  [INVENTORY] Camera: requested 1, in stock 0 -> NOT ENOUGH STOCK
+  [NOTIFY] To customer of order #2: Sorry, Camera is out of stock.
+  ---- Checkout FAILED (stock) ----
+
+Current: Order #2 | 1 x Camera | $450.00 | payment: Cash on delivery | status: PENDING
+1) Create order  2) Choose payment  3) Pay  4) Ship  5) Deliver  6) Cancel  7) Show status  8) Exit  9) Checkout (Facade)
+Choose an option: 6
+  Order #2 cancelled before payment.
+  [STATE] Order #2: PENDING -> CANCELLED
+
+Current: Order #2 | 1 x Camera | $450.00 | payment: Cash on delivery | status: CANCELLED
+1) Create order  2) Choose payment  3) Pay  4) Ship  5) Deliver  6) Cancel  7) Show status  8) Exit  9) Checkout (Facade)
+Choose an option: 3
+  [ERROR] Cannot pay order #2: order is CANCELLED. Transition refused.
+
+Current: Order #2 | 1 x Camera | $450.00 | payment: Cash on delivery | status: CANCELLED
+1) Create order  2) Choose payment  3) Pay  4) Ship  5) Deliver  6) Cancel  7) Show status  8) Exit  9) Checkout (Facade)
+Choose an option: 7
+  Order id (Enter = current): 
+  [LOG 21:41:02] findOrder(2) called
+  [CACHE] MISS for order #2.
+  [STORAGE] Loading order #2 from storage (slow lookup)...
+  [LOG 21:41:02] findOrder -> order #2
+  Order #2 | 1 x Camera | $450.00 | payment: Cash on delivery | status: CANCELLED
+
+Current: Order #2 | 1 x Camera | $450.00 | payment: Cash on delivery | status: CANCELLED
+1) Create order  2) Choose payment  3) Pay  4) Ship  5) Deliver  6) Cancel  7) Show status  8) Exit  9) Checkout (Facade)
+Choose an option: 7
+  Order id (Enter = current): 1
+  [LOG 21:41:02] findOrder(1) called
+  [CACHE] MISS for order #1.
+  [STORAGE] Loading order #1 from storage (slow lookup)...
+  [LOG 21:41:02] findOrder -> order #1
+  Order #1 | 1 x Phone | $600.00 | payment: Bank card | status: DELIVERED
+
+Current: Order #1 | 1 x Phone | $600.00 | payment: Bank card | status: DELIVERED
+1) Create order  2) Choose payment  3) Pay  4) Ship  5) Deliver  6) Cancel  7) Show status  8) Exit  9) Checkout (Facade)
+Choose an option: 8
+Goodbye!
