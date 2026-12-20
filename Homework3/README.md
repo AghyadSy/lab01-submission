@@ -98,5 +98,5 @@ curl.exe -i -X DELETE http://localhost:8080/api/books/999
 
 ### تشغيل التطبيق عبر Docker
 
-![Docker 1](docs/docker1.png)
-![Docker 2](docs/docker-up.png)
+![Docker 1](docs/docker/docker%20up.png)
+![Docker 2](docs/docker/docker1.png)
