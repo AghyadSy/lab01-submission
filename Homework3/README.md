@@ -5,7 +5,7 @@
 | Full Name                        | Student ID |
 | -------------------------------- | ---------- |
 | Sidra Al-Muntaha Nidal Fathallah | 1723240409 |
-| Mohammad Aghyad Hossam Sabsaby   | 1721141560 |
+| Mohammad Aghyad Hosam Sabsaby   | 1721141560 |
 | Sedra Khaled Yasin               | 1722164919 |
 | Ahmad Hassan Al-Qalaih           | 1722168362 |
 | Dunya Ghassan Hamada             | 1723240420 |
